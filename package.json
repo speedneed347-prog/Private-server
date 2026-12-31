@@ -1,16 +1,20 @@
 {
-  "name": "privatelink-signaling-server",
+  "name": "privatelink-render-signaling",
   "version": "1.0.0",
   "private": true,
-  "description": "Minimal WebSocket signaling server for PrivateLink direct WebRTC P2P calls. No media, chat, or file relay.",
-  "type": "module",
-  "engines": { "node": ">=20" },
+  "description": "Persistent PostgreSQL-backed WebSocket signaling and contact service for PrivateLink",
+  "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
-    "test": "node --test"
+    "dev": "node --watch src/server.js"
   },
+  "engines": { "node": ">=20" },
   "dependencies": {
-    "ws": "^8.18.3"
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.1",
+    "ws": "^8.18.0"
   }
 }

@@ -7,5 +7,15 @@ services:
     startCommand: npm start
     healthCheckPath: /health
     envVars:
-      - key: NODE_VERSION
-        value: 20
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: SERVER_SESSION_SECRET
+        generateValue: true
+      - key: PGSSL
+        value: "true"
+      - key: HEARTBEAT_INTERVAL_MS
+        value: "25000"
+      - key: HEARTBEAT_TIMEOUT_MS
+        value: "70000"
